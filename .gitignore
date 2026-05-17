@@ -19,3 +19,4 @@ __pycache__/
 
 # LangSmith / temp
 *.sqlite3
+data/
