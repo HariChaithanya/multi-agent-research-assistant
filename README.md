@@ -43,7 +43,35 @@ uv run research-api
 uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8080
 ```
 
-If port `8000` is unavailable on your machine, use `8080` or another free port.
+If port `8000` is unavailable on your machine, use `8080` or `8090` (or another free port).
+
+## React UI
+
+The `frontend/` app is a Vite + React interface for the research API.
+
+**Terminal 1 — API** (example port 8090):
+
+```bash
+uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8090
+```
+
+**Terminal 2 — UI**:
+
+```bash
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173). The dev server proxies `/api/*` to `http://127.0.0.1:8090` (see `frontend/vite.config.ts`). If your API uses a different port, update the proxy `target` in that file.
+
+| URL | Method |
+|-----|--------|
+| `http://127.0.0.1:8090/health` | GET |
+| `http://127.0.0.1:8090/research` | POST |
+
+Set `CORS_ORIGINS` in the root `.env` if you change the UI port (default allows `5173`).
 
 ## API
 
@@ -79,6 +107,7 @@ Set `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` in `.env` to trace runs in 
 ## Project layout
 
 ```
+frontend/         # React UI (Vite)
 app/
 ├── agents/       # Specialized agent nodes
 ├── tools/        # Tavily search tool

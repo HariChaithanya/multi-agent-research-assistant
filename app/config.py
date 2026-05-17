@@ -32,6 +32,10 @@ class Settings:
     checkpointer_backend: str = "sqlite"
     sqlite_db_path: str = "data/checkpoints.sqlite"
     log_level: str = "INFO"
+    cors_origins: tuple[str, ...] = (
+        "http://127.0.0.1:5173",
+        "http://localhost:5173",
+    )
 
 
 @lru_cache
@@ -60,7 +64,19 @@ def get_settings() -> Settings:
         checkpointer_backend=os.getenv("CHECKPOINTER_BACKEND", "sqlite"),
         sqlite_db_path=os.getenv("SQLITE_DB_PATH", "data/checkpoints.sqlite"),
         log_level=os.getenv("LOG_LEVEL", "INFO"),
+        cors_origins=_parse_cors_origins(os.getenv("CORS_ORIGINS")),
     )
+
+
+def _parse_cors_origins(value: str | None) -> tuple[str, ...]:
+    """Parse comma-separated CORS origins."""
+    if not value:
+        return (
+            "http://127.0.0.1:5173",
+            "http://localhost:5173",
+        )
+    origins = tuple(origin.strip() for origin in value.split(",") if origin.strip())
+    return origins or ("http://127.0.0.1:5173", "http://localhost:5173")
 
 
 def configure_langsmith(settings: Settings | None = None) -> None:

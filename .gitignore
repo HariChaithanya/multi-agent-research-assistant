@@ -20,3 +20,7 @@ __pycache__/
 # LangSmith / temp
 *.sqlite3
 data/
+
+# Node / React frontend
+frontend/node_modules/
+frontend/dist/
